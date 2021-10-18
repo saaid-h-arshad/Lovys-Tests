@@ -11,16 +11,7 @@ namespace ScheduleManagement.Persistence.EF.DomainConfigurations
             builder.HasQueryFilter(a => !a.IsDeleted);
             builder.HasKey(a => a.Id);
             builder.Property(a => a.DateOfBooking).HasColumnType("date");
-            builder.OwnsMany(p => p.BookingTimes, bookingTime =>
-            {
-                bookingTime.Property(p => p.SubjectId);
-                bookingTime.Property(p => p.EndedBookingTime);
-                bookingTime.Property(p => p.StartedBookingTime);
-                bookingTime.ToTable("BookingTimes");
-                bookingTime.Property<int>("Id");
-                bookingTime.HasKey("Id");
-                bookingTime.WithOwner().HasForeignKey("BookingTimeId");
-            });
+            builder.HasMany(a => a.BookingTimes);
         }
     }
 }
